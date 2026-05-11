@@ -37,10 +37,10 @@ export default function Footer() {
             <p className="font-semibold text-gray-300 mb-1">Contact</p>
             {/* ⬇️ Replace this with your real email address */}
             <a
-              href="mailto:hello@twannytrainz.com"
+              href="mailto:antoinecpbrown.biz@gmail.com"
               className="hover:text-accent transition-colors"
             >
-              hello@twannytrainz.com
+              antoinecpbrown.biz@gmail.com
             </a>
           </div>
         </div>

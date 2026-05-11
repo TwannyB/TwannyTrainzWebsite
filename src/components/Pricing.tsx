@@ -12,7 +12,7 @@ const plans = [
     features: [
       "Full weekly meal plan",
       "Macro breakdown per day",
-      "Grocery list included",
+      "Example diet included",
       "Tips for eating around training",
       "PDF download format",
     ],
@@ -31,7 +31,6 @@ const plans = [
       "Core training circuit",
       "Exercise demonstrations",
       "Progressive overload structure",
-      "Warm-up & cool-down routines",
       "PDF download format",
     ],
     // ⬇️ REPLACE THIS with your real Stripe Payment Link for the Training Plan
@@ -49,7 +48,6 @@ const plans = [
       "Core training circuit",
       "Full weekly meal plan",
       "Macro breakdown per day",
-      "Grocery list included",
       "Exercise demonstrations",
       "Progressive overload structure",
       "PDF download format",
