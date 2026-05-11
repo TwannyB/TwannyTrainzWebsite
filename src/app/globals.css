@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@layer base {
+  html {
+    /* Smooth scrolling for anchor links (e.g., "View Plans" button) */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-black text-white font-sans antialiased;
+  }
+
+  /* Consistent heading weight across the site */
+  h1, h2, h3 {
+    @apply font-extrabold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Reusable section padding — keeps vertical rhythm consistent */
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Max-width container centered on the page */
+  .container-max {
+    @apply max-w-6xl mx-auto;
+  }
+
+  /* Primary orange button */
+  .btn-primary {
+    @apply inline-block bg-accent hover:bg-accent-dark text-white font-bold py-3 px-8 rounded-lg transition-colors duration-200 text-center;
+  }
+
+  /* Ghost/outline button */
+  .btn-outline {
+    @apply inline-block border-2 border-white hover:border-accent hover:text-accent text-white font-bold py-3 px-8 rounded-lg transition-colors duration-200 text-center;
+  }
+
+  /* Section title style used across multiple sections */
+  .section-title {
+    @apply text-3xl sm:text-4xl font-extrabold text-white mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-lg mb-12 max-w-2xl;
+  }
+}
