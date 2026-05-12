@@ -86,7 +86,7 @@ export default function FreePlan() {
                 id="name"
                 type="text"
                 required
-                placeholder="Antoine"
+                placeholder="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-accent transition-colors"
