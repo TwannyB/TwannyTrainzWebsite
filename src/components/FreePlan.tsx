@@ -1,12 +1,7 @@
 "use client";
 
-// FreePlan — collect name + email, show a success message.
-// No backend is connected yet. When you're ready to send emails automatically,
-// replace the handleSubmit function body with a POST request to one of these services:
-//   - Mailchimp: https://mailchimp.com/developer/marketing/api/lists/add-member-to-list/
-//   - ConvertKit: https://developers.convertkit.com/#add-subscriber-to-a-form
-//   - Resend: https://resend.com/docs/api-reference/emails/send-email
-//   - A simple Next.js API route at /api/subscribe that calls any of the above
+// FreePlan — collects name + email, posts to /api/subscribe,
+// then shows a success or error message based on the real server response.
 
 import { useState, FormEvent } from "react";
 
@@ -14,27 +9,39 @@ type FormState = "idle" | "submitting" | "success" | "error";
 
 export default function FreePlan() {
   const [formState, setFormState] = useState<FormState>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFormState("submitting");
+    setErrorMessage("");
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TODO: Replace this timeout with a real API call when you add email delivery.
-    // Example (Resend / ConvertKit / Mailchimp):
-    //
-    //   const res = await fetch('/api/subscribe', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify({ name, email }),
-    //   });
-    //   if (!res.ok) { setFormState('error'); return; }
-    //
-    // ─────────────────────────────────────────────────────────────────────────
-    await new Promise((resolve) => setTimeout(resolve, 800)); // simulated delay
-    setFormState("success");
+    try {
+      // POST to the server-side API route we created at src/app/api/subscribe/route.ts
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        // The server returned a 4xx or 5xx — show the error message it sent back
+        setErrorMessage(data.error ?? "Something went wrong. Please try again.");
+        setFormState("error");
+        return;
+      }
+
+      // All good — show the success state
+      setFormState("success");
+    } catch {
+      // Network error (e.g. user is offline)
+      setErrorMessage("Could not connect. Check your internet and try again.");
+      setFormState("error");
+    }
   }
 
   return (
@@ -51,19 +58,18 @@ export default function FreePlan() {
         </p>
 
         {formState === "success" ? (
-          // Success state — shown after submission
+          // Success state — shown after a real successful API response
           <div className="bg-zinc-900 border border-accent rounded-2xl p-10 text-center">
             <span className="text-4xl block mb-4" aria-hidden="true">🎉</span>
             <h3 className="text-white text-2xl font-extrabold mb-2">
               You&apos;re in!
             </h3>
             <p className="text-gray-400">
-              Thanks, {name}! Your free core plan request has been received.
-              Check your inbox — it&apos;s on its way.
+              Thanks, {name}! Check your inbox — the free core plan is on its way.
             </p>
           </div>
         ) : (
-          // Form — shown before submission
+          // Form — shown while idle, submitting, or after an error
           <form
             onSubmit={handleSubmit}
             className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 sm:p-10 space-y-5 text-left"
@@ -106,10 +112,10 @@ export default function FreePlan() {
               />
             </div>
 
-            {/* Error message (shown if API call fails in the future) */}
+            {/* Error message — text comes from the API so it's specific and helpful */}
             {formState === "error" && (
               <p className="text-red-400 text-sm">
-                Something went wrong. Please try again.
+                {errorMessage}
               </p>
             )}
 
